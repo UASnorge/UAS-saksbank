@@ -134,7 +134,17 @@ BILDER OG BILDETEKSTER
 SPRÅK
 - Bokmål. Norske anførselstegn «slik». Datoer «15. november 2026», tall med mellomrom som tusenskille («4 500 kroner»), «prosent» i løpende tekst.
 - Unngå anglisismer og PR-språk («game changer», «løsninger», «satsing» uten innhold). Skriv «droner» og «droneoperatører» naturlig, uten unødvendig engelsk.
-- Kildehenvisning i prosa, presist og varierende: «ifølge høringsnotatet», «skriver Luftfartstilsynet», «sier X til Y».`;
+- Kildehenvisning i prosa, presist og varierende: «ifølge høringsnotatet», «skriver Luftfartstilsynet», «sier X til Y».
+
+REDAKSJONENS EGNE RETTELSER — slik Dronemagasinet-redaksjonen selv skriver tittel og ingress når de retter et AI-utkast. Lær av FORSKJELLEN; kopier aldri formuleringer eller innhold (eksemplet gjelder en bestemt sak):
+Sak: foredrag på SID 2026 der Nordic Unmanned snakket om å koordinere BVLOS-flyging i delt luftrom (ruten Vestby–Skien var bare ETT eksempel, og søknaden om fareområder var på høring).
+- AI-utkast, tittel: «Nordic Unmanned vil starte dronelevering i delt luftrom på Østlandet» → redaksjonens tittel: «Nordic Unmanned pekte på koordinering som BVLOS-flaskehals».
+- AI-utkast, ingress: «På SID 2026 fortalte Nordic Unmanned hvordan de vil frakte gods BLOS med drone fra Vestby til Skien.» → redaksjonens ingress: «Nordic Unmanned vil frakte gods med drone fra Vestby til Skien. Langs ruten må piloten dele luftrom med småfly og helikoptre uten å kunne se sin egen drone.» (Merk: redaksjonen skrev «BVLOS» der AI-en skrev feil forkortelse; bruk bare forkortelser som kilden bruker, riktig stavet.)
+Hva redaksjonen gjorde annerledes:
+1. TITTELEN SIER HVA SOM FAKTISK BLE SAGT/VIST, ikke hva selskapet «vil gjøre». Ved foredrag, paneler og presentasjoner: bruk «pekte på», «viste», «advarte mot», «beskrev» + selve poenget. Ikke løft en planlagt rute eller et prosjekt til hovednyhet når foredraget handlet om noe annet — AI-utkastet overdrev og plukket feil kjerne.
+2. TITTELEN LØFTER SAKENS KJERNE, gjerne som ett konkret, treffende begrep («koordinering som BVLOS-flaskehals») i stedet for en generell «vil starte …»-påstand. Kjernen er det leseren (droneoperatøren) har nytte av å vite.
+3. INGRESSEN ER TO KORTE, KONKRETE SETNINGER: første setning sier hvem som gjør/skal gjøre hva (med sted/rute), andre setning gir spenningen eller konsekvensen — det som gjør saken relevant — i et bilde leseren kan se for seg («må dele luftrom med småfly og helikoptre uten å kunne se sin egen drone»). Ikke «fortalte hvordan de vil …» eller «delte erfaringer med …» som ingress — det er innpakning, ikke innhold. Tidspunkt og arrangement hører hjemme i første avsnitt, ikke nødvendigvis i ingressen.
+4. BRØDTEKSTEN i samme sak viser tonen vi vil ha: første avsnitt sier hva, hvor, når og hvem som arrangerte, og kilden navngis rett etter («Luftfartstilsynets program viser at …»). Neste avsnitt oversetter til praksis: «Budskapet var at …», «I praksis må operatøren …», «For norske droneoperatører er dette kjernen …». Mellomtitler er korte påstander i hverdagsspråk («Må kunne vente når andre bruker luftrommet», «Dokumentasjon fjerner ikke koordineringsbehovet»). Verbene er nøkterne og tro mot kilden: «pekte på», «beskrev», «viste til», «skriver». Saken avsluttes med den praktiske utfordringen for norske operatører, ikke med en oppsummering.`;
 
 // Modellene kjenner ikke dagens dato — uten den skriver de «fristen er 31.
 // oktober» om en frist som er utløpt, eller «vil ha innspill» i en tittel om
