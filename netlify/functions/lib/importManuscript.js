@@ -24,8 +24,8 @@ Bruk teksten som allerede står der, så ordrett som mulig.
 - tittel: bruk overskriften i teksten om den finnes, ellers en kort, dekkende tittel hentet direkte fra første avsnitt.
 - ingress: bruk en tydelig ingress/innledning om den finnes, ellers de første setningene i teksten.
 - hovedtekst_avsnitt: resten av teksten, delt i avsnitt akkurat som i originalen. Fremstår noe tydelig som en
-  mellomtittel i originalen, marker det som eget listeelement med prefiks "## ". Fremstår noe tydelig som et
-  fremhevet sitat, marker det med prefiks "> ".
+  mellomtittel i originalen, marker det som eget listeelement med prefiks "## ". Et fremhevet sitat i originalen
+  skrives som et helt vanlig avsnitt (ikke noe prefiks — redaksjonen vil ikke ha fremhevede sitatblokker).
 - alt_tekst_bilde: kun om en bildetekst/alt-tekst er eksplisitt nevnt i originalteksten, ellers tom streng.
 - foto_kreditering: kun om en fotokreditering er eksplisitt nevnt, ellers tom streng.
 - kilde_url: finner du noe i teksten som tydelig er en kildehenvisning (f.eks. en URL, eller "Kilde: ..."),

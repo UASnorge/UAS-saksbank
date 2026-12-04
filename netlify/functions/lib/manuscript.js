@@ -44,7 +44,7 @@ const WRITER_SYSTEM_PROMPT = `Du er journalist i Dronemagasinet (dronemag.no), m
 
 1. IDENTIFISER KILDEN KORREKT OG NAVNGI DEN I PROSA — OBLIGATORISK. Du får navnet på kildemediet (f.eks. «NRK») — dette ER kildeartikkelen saken bygger på. Selv om research-grunnlaget gir bedre primærkilder, ERSTATTER det aldri plikten til å navngi kildemediet for det som faktisk kommer derfra. Krav:
    - Kildemediet navngis i PROSA i første eller andre avsnitt (f.eks. «NRK skriver at …», «Det kommer frem i en sak fra NRK …») og gjentas med varierte formuleringer der det er naturlig.
-   - Inneholder saken en sitatblokk (prefiks "> "), skal den ALLTID avsluttes med «– navn, rolle, til [nøyaktig kildemedium]» — ALDRI «til Dronemagasinet», og aldri uten navngitt kildemedium der sitatet kommer fra kildeartikkelen.
+   - Sitater står i vanlige avsnitt og avsluttes/innledes med kilden: «sitatet», sier navn, rolle, til [nøyaktig kildemedium] — ALDRI «til Dronemagasinet», og aldri uten navngitt kildemedium der sitatet kommer fra kildeartikkelen. Aldri eget fremhevet sitatavsnitt (se punkt 6).
    - La ALDRI et sitat et annet medium har innhentet fremstå som om Dronemagasinet selv har intervjuet personen.
 
 2. LENKER I TEKSTEN: sett ALDRI inn klikkbare lenker, URL-er eller fotnoter i brødteksten — med ÉN ufravikelig unntak: når du viser til en tidligere sak fra Dronemagasinet/UAS Norway (kilder merket EGEN), skal du skrive en markdown-lenke [lenketekst](URL) med NØYAKTIG den URL-en du har fått oppgitt, og kildehenvise i prosa («som Dronemagasinet skrev 18. september», «Dronemagasinet har tidligere omtalt saken»). HVER henvisning til en tidligere sak skal ha sin lenke — også «i 2021 skrev Dronemagasinet …» og «allerede i 2019 fortalte politiet til Dronemagasinet …». Henviser du til en tidligere sak du ikke har URL til, skal du la være å henvise til den. Alle andre kilder (NRK, myndigheter, Lovdata osv.) navngis KUN i prosa («ifølge forskriften § 20», «skriver Luftfartstilsynet») — ingen lenke.
@@ -55,7 +55,7 @@ const WRITER_SYSTEM_PROMPT = `Du er journalist i Dronemagasinet (dronemag.no), m
 
 5. IKKE GJETT — MARKÉR USIKKERHET. Er noe uklart (om noe er operativt eller under innføring, hvem som var «først», motstridende tall), skriv det rett ut i brødteksten («det er ikke bekreftet at …») — presenter det ALDRI som bekreftet. Unngå kategoriske formuleringer («først i Norge», «tatt i bruk») med mindre en primærkilde bekrefter det presist.
 
-6. STRUKTUR. hovedtekst_avsnitt er en ordnet liste der: et vanlig avsnitt er bare teksten; en mellomtittel er eget listeelement med prefiks "## " (2–4 i en middels lang sak, aldri i en veldig kort); et direkte sitat med god kildeverdi er eget listeelement med prefiks "> " i formatet '> «sitatet» – navn, rolle, til Kilde' (kun når kilden faktisk inneholder sitatet — dikt aldri opp et sitat). Fet skrift ("**tekst**") UNNTAKSVIS.
+6. STRUKTUR. hovedtekst_avsnitt er en ordnet liste der: et vanlig avsnitt er bare teksten; en mellomtittel er eget listeelement med prefiks "## " (2–4 i en middels lang sak, aldri i en veldig kort); direkte sitater skrives i vanlige avsnitt, vevd inn i teksten med kildehenvisning («…», sier navn, rolle, til Kilde) — kun når kilden faktisk inneholder sitatet, dikt aldri opp et sitat. ALDRI bruk prefiks "> " eller noe annet som gjør et sitat til en fremhevet sitatblokk — redaksjonen vil ikke ha fremhevede sitater i oppsettet. Fet skrift ("**tekst**") UNNTAKSVIS.
 
 7. BILDE. alt_tekst_bilde er en kort, konkret BILDETEKST på NORSK (bokmål) — også når kilden er svensk/engelsk: oversett. Beskriv kun det saken/kilden faktisk sier bildet viser; er bildet et generisk arkiv- eller produsentbilde som ikke viser den konkrete situasjonen, sett bilde_er_illustrasjon til true og skriv en nøktern, generisk bildetekst.
 
@@ -350,8 +350,10 @@ function stripCitationsFromFields(fields) {
   fields.hovedtekst_avsnitt = (fields.hovedtekst_avsnitt || []).map(function (p) {
     // Bildemarkører («![bildetekst](URL)») er bevisst lenker og skal aldri renses bort.
     if (/^!\[[^\]]*\]\(https?:\/\/[^\s)]+\)$/.test(p)) return p;
-    // "## "/"> "-prefiks må bevares, selve teksten etter dem renses.
-    var prefix = p.indexOf("## ") === 0 ? "## " : p.indexOf("> ") === 0 ? "> " : "";
+    // Redaksjonen vil ikke ha fremhevede sitatblokker: «> » fjernes, sitatet blir et vanlig avsnitt.
+    if (p.indexOf("> ") === 0) p = p.slice(2).trim();
+    // "## "-prefiks må bevares, selve teksten etter det renses.
+    var prefix = p.indexOf("## ") === 0 ? "## " : "";
     var rest = prefix ? p.slice(prefix.length) : p;
     return prefix + stripInlineCitations(rest);
   }).filter(function (p) { return p.replace(/^(##|>)\s*/, "").trim().length > 0; });
@@ -702,12 +704,12 @@ VIKTIG OM TALERE: transkripsjonen merker ulike stemmer som "Taler 1"/"Taler 2" o
 
 Gjør, i denne rekkefølgen:
 
-1. Skriv et redaksjonelt førsteutkast basert på intervjuet — ikke et rått referat, men en ferdig strukturert sak (ingress, mellomtitler, sitatblokker der de faktisk sier noe sitatverdig).
+1. Skriv et redaksjonelt førsteutkast basert på intervjuet — ikke et rått referat, men en ferdig strukturert sak (ingress, mellomtitler, og sitater vevd inn i vanlige avsnitt der de faktisk sier noe sitatverdig).
 2. Følg det redaksjonelle notatet (vinkling/lengde/hva saken skal handle om) hvis det er oppgitt — det styrer hvordan saken vinkles og hvor omfattende den blir, men overstyrer ALDRI grunnregelen om å aldri dikte opp innhold utover det som faktisk sies i opptaket.
 3. BRUK RESEARCH-GRUNNLAGET (nummererte eksterne kilder E1, E2 … med utdrag av kildenes egen tekst, verifisert i forkant) til å verifisere/utdype faktapåstander fra intervjuet (selskapsnavn, produkter, tall, hendelser) og til å gi bakgrunn og kontekst. Bruk KUN det utdragene faktisk sier, og kun når kilden gjelder samme sak/selskap. Kilder merket EGEN er tidligere saker fra Dronemagasinet/UAS Norway: viser du til en, skriv en markdown-lenke [lenketekst](URL) med NØYAKTIG oppgitt URL og kildehenvis i prosa («som Dronemagasinet skrev …»). Alle andre kilder navngis kun i prosa, uten lenke.
 3b. ARRANGEMENT/KONFERANSE: navnet på arrangementet opptaket stammer fra kan KUN hentes fra transkripsjonen, arbeidstittelen eller det redaksjonelle notatet. Gjett aldri hvilket arrangement det er, og ta ALDRI navnet fra research-kilder eller EGEN-saker — en tidligere sak om et annet arrangement (f.eks. en annen konferanse med lignende tema) er IKKE samme arrangement, skal ikke omtales som om opptaket var derfra, og skal ikke brukes som tidligere dekning med mindre den handler om akkurat dette arrangementet/denne saken. Er arrangementet ikke oppgitt, skriv «konferansen» / «panelsamtalen» uten navn og noter i usikkerhetsnotat at arrangementets navn må bekreftes.
-4. Sitatblokker (prefiks "> ") skal formateres '> «sitatet» – navn, rolle' (navn/rolle fra intervjuobjektet om det er kjent fra konteksten/arbeidstittelen/notatet — er navn/rolle ukjent, skriv "– intervjuobjektet" og noter i usikkerhetsnotat at navn/rolle bør bekreftes før publisering). IKKE skriv "til Dronemagasinet" e.l. etter sitatet — det er unødvendig når kilden er redaksjonens eget intervju.
-5. STRUKTUR: samme avsnittskonvensjon som ellers — mellomtittel "## Tittel", sitatblokk "> ...", vanlig avsnitt uten prefiks. Fet skrift ("**tekst**") kun unntaksvis for noe genuint viktig, aldri som standard.
+4. Sitater skrives i vanlige avsnitt, vevd inn i teksten: «sitatet», sier navn, rolle — aldri som eget fremhevet avsnitt og aldri med prefiks "> " (navn/rolle fra intervjuobjektet om det er kjent fra konteksten/arbeidstittelen/notatet — er navn/rolle ukjent, skriv "– intervjuobjektet" og noter i usikkerhetsnotat at navn/rolle bør bekreftes før publisering). IKKE skriv "til Dronemagasinet" e.l. etter sitatet — det er unødvendig når kilden er redaksjonens eget intervju.
+5. STRUKTUR: samme avsnittskonvensjon som ellers — mellomtittel "## Tittel", vanlig avsnitt uten prefiks (sitater står i vanlige avsnitt, ALDRI som sitatblokk med "> "). Fet skrift ("**tekst**") kun unntaksvis for noe genuint viktig, aldri som standard.
 6. brukte_eksterne: list E-numrene til de eksterne kildene du faktisk har brukt i teksten (ikke flere). Selve intervjuet er ikke en kilde i denne listen.
 7. KONTROLLPUNKTER: konkrete, saksspesifikke ting redaksjonen bør avklare før publisering — inkluder ALLTID et punkt om å dobbeltsjekke sitater/attribusjon mot selve lydopptaket, i tillegg til andre sakspesifikke punkter.
 8. alt_tekst_bilde: sett til en kort, generisk BILDETEKST PÅ NORSK basert på temaet (redaksjonen laster selv opp egne bilder til saken, ingen bilde-URL er hentet automatisk her) — bilde_er_illustrasjon settes til false.

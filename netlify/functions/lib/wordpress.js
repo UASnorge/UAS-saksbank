@@ -246,11 +246,9 @@ async function uploadInlineImages(site, paragraphs) {
   return map;
 }
 
-// Manus-avsnitt kan inneholde tre markører: "## " for en mellomtittel, "> "
-// for et fremhevet sitat (begge satt av lib/manuscript.js sin research-
-// drevne generering), og "![alt](url)" for et ekstra bilde midt i saken
+// Manus-avsnitt kan inneholde to markører: "## " for en mellomtittel og "![alt](url)" for et ekstra bilde midt i saken
 // (f.eks. hentet fra et opplastet manus, se lib/importManuscript.js) —
-// tolkes her til <h3>/<blockquote>/<img>, med imageUrlMap brukt til å bytte
+// tolkes her til <h2>/<img>, med imageUrlMap brukt til å bytte
 // ut URL-en med den ekte, opplastede WordPress-bilde-URL-en.
 function paragraphsToHtml(paragraphs, imageUrlMap) {
   imageUrlMap = imageUrlMap || {};
@@ -261,7 +259,9 @@ function paragraphsToHtml(paragraphs, imageUrlMap) {
       // "Overskrift 2" i WordPress sin formatvelger, ikke "Overskrift 3" —
       // presisert av redaksjonen (mellomtitler skal være h2, ikke h3).
       if (p.indexOf("## ") === 0) return "<h2>" + inlineMarkdownToHtml(p.slice(3)) + "</h2>";
-      if (p.indexOf("> ") === 0) return "<blockquote>" + inlineMarkdownToHtml(p.slice(2)) + "</blockquote>";
+      // Redaksjonen vil ikke ha fremhevede sitater (<blockquote> får stor sitatramme på dronemag.no):
+      // et «> »-avsnitt skrives som helt vanlig tekst, uansett hvor prefikset kom fra.
+      if (p.indexOf("> ") === 0) return "<p>" + inlineMarkdownToHtml(p.slice(2)) + "</p>";
       const imgMatch = p.match(WP_IMAGE_MARKER_RE);
       if (imgMatch) {
         const resolvedUrl = imageUrlMap[imgMatch[2]] || imgMatch[2];
